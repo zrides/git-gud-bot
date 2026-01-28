@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://dq8xjm5nq5mpr"]
+
+[ext_resource type="Script" path="res://scripts/agent.gd" id="1_agent"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_placeholder"]
+size = Vector2(48, 48)
+
+[node name="Agent" type="Node2D"]
+script = ExtResource("1_agent")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.2, 0.6, 1, 1)
+texture = SubResource("PlaceholderTexture2D_placeholder")
+
+[node name="DirectionIndicator" type="Node2D" parent="."]
+position = Vector2(0, -10)
+
+[node name="Arrow" type="Polygon2D" parent="DirectionIndicator"]
+color = Color(1, 1, 0, 0.8)
+polygon = PackedVector2Array(10, 0, -5, -6, -5, 6)

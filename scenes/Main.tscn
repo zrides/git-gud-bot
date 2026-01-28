@@ -1,0 +1,284 @@
+[gd_scene load_steps=7 format=3 uid="uid://b5mqwvhx8n2qp"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/environment.gd" id="2_env"]
+[ext_resource type="Script" path="res://scripts/agent.gd" id="3_agent"]
+[ext_resource type="Script" path="res://scripts/visualizer.gd" id="4_viz"]
+[ext_resource type="Script" path="res://scripts/training_controller.gd" id="5_training"]
+[ext_resource type="Script" path="res://scripts/ui_controller.gd" id="6_ui"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Environment" type="Node2D" parent="."]
+position = Vector2(20, 20)
+script = ExtResource("2_env")
+
+[node name="Agent" type="Node2D" parent="Environment"]
+position = Vector2(96, 96)
+script = ExtResource("3_agent")
+
+[node name="Sprite2D" type="Polygon2D" parent="Environment/Agent"]
+color = Color(0.2, 0.7, 1, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 20, 20, -20, 20)
+
+[node name="DirectionIndicator" type="Node2D" parent="Environment/Agent"]
+
+[node name="Arrow" type="Polygon2D" parent="Environment/Agent/DirectionIndicator"]
+position = Vector2(0, -20)
+color = Color(1, 0.9, 0.2, 0.9)
+polygon = PackedVector2Array(12, 0, -6, -7, -6, 7)
+
+[node name="Visualizer" type="Node2D" parent="Environment"]
+script = ExtResource("4_viz")
+
+[node name="TrainingController" type="Node" parent="."]
+script = ExtResource("5_training")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+script = ExtResource("6_ui")
+
+[node name="StatsPanel" type="PanelContainer" parent="UI"]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 20.0
+offset_right = 960.0
+offset_bottom = 200.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/StatsPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/StatsPanel/VBox"]
+layout_mode = 2
+text = "Training Stats"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/StatsPanel/VBox"]
+layout_mode = 2
+
+[node name="EpisodeLabel" type="Label" parent="UI/StatsPanel/VBox"]
+layout_mode = 2
+text = "Episode: 0"
+
+[node name="EpsilonLabel" type="Label" parent="UI/StatsPanel/VBox"]
+layout_mode = 2
+text = "Epsilon: 1.000"
+
+[node name="SuccessLabel" type="Label" parent="UI/StatsPanel/VBox"]
+layout_mode = 2
+text = "Success Rate: 0.0%"
+
+[node name="RewardLabel" type="Label" parent="UI/StatsPanel/VBox"]
+layout_mode = 2
+text = "Avg Reward: 0.0"
+
+[node name="StateLabel" type="Label" parent="UI/StatsPanel/VBox"]
+layout_mode = 2
+text = "State: Stopped"
+
+[node name="ControlPanel" type="PanelContainer" parent="UI"]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 220.0
+offset_right = 960.0
+offset_bottom = 550.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/ControlPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+text = "Controls"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+
+[node name="AlphaContainer" type="HBoxContainer" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+
+[node name="AlphaLabel" type="Label" parent="UI/ControlPanel/VBox/AlphaContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Alpha (α):"
+
+[node name="AlphaSlider" type="HSlider" parent="UI/ControlPanel/VBox/AlphaContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.01
+max_value = 1.0
+step = 0.01
+value = 0.1
+
+[node name="AlphaValue" type="Label" parent="UI/ControlPanel/VBox/AlphaContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "0.10"
+
+[node name="GammaContainer" type="HBoxContainer" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+
+[node name="GammaLabel" type="Label" parent="UI/ControlPanel/VBox/GammaContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Gamma (γ):"
+
+[node name="GammaSlider" type="HSlider" parent="UI/ControlPanel/VBox/GammaContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.01
+value = 0.95
+
+[node name="GammaValue" type="Label" parent="UI/ControlPanel/VBox/GammaContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "0.95"
+
+[node name="EpsilonContainer" type="HBoxContainer" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+
+[node name="EpsilonLabel" type="Label" parent="UI/ControlPanel/VBox/EpsilonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Epsilon (ε):"
+
+[node name="EpsilonSlider" type="HSlider" parent="UI/ControlPanel/VBox/EpsilonContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.01
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="EpsilonValue" type="Label" parent="UI/ControlPanel/VBox/EpsilonContainer"]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+text = "1.00"
+
+[node name="HSeparator2" type="HSeparator" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+
+[node name="SpeedContainer" type="HBoxContainer" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+
+[node name="SpeedTitle" type="Label" parent="UI/ControlPanel/VBox/SpeedContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Speed:"
+
+[node name="SpeedSlider" type="HSlider" parent="UI/ControlPanel/VBox/SpeedContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 3.0
+step = 1.0
+value = 1.0
+
+[node name="SpeedLabel" type="Label" parent="UI/ControlPanel/VBox/SpeedContainer"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "Normal"
+
+[node name="HSeparator3" type="HSeparator" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+
+[node name="ButtonContainer" type="HBoxContainer" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="StartButton" type="Button" parent="UI/ControlPanel/VBox/ButtonContainer"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "Start"
+
+[node name="PauseButton" type="Button" parent="UI/ControlPanel/VBox/ButtonContainer"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+disabled = true
+text = "Pause"
+
+[node name="ResetButton" type="Button" parent="UI/ControlPanel/VBox/ButtonContainer"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "Reset"
+
+[node name="HSeparator4" type="HSeparator" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+
+[node name="VizButton" type="Button" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+text = "Cycle Visualization (V)"
+
+[node name="HelpLabel" type="Label" parent="UI/ControlPanel/VBox"]
+layout_mode = 2
+text = "Shortcuts:
+Space - Pause/Resume
+Up/Down - Speed
+V - Cycle viz mode
+E - Editor mode"
+
+[node name="HelpPanel" type="PanelContainer" parent="UI"]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 560.0
+offset_right = 960.0
+offset_bottom = 700.0
+
+[node name="VBox" type="VBoxContainer" parent="UI/HelpPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/HelpPanel/VBox"]
+layout_mode = 2
+text = "Legend"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="UI/HelpPanel/VBox"]
+layout_mode = 2
+
+[node name="LegendGrid" type="GridContainer" parent="UI/HelpPanel/VBox"]
+layout_mode = 2
+columns = 2
+
+[node name="StartColor" type="ColorRect" parent="UI/HelpPanel/VBox/LegendGrid"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+color = Color(0.3, 0.5, 0.8, 1)
+
+[node name="StartLabel" type="Label" parent="UI/HelpPanel/VBox/LegendGrid"]
+layout_mode = 2
+text = " Start"
+
+[node name="GoalColor" type="ColorRect" parent="UI/HelpPanel/VBox/LegendGrid"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+color = Color(0.2, 0.8, 0.3, 1)
+
+[node name="GoalLabel" type="Label" parent="UI/HelpPanel/VBox/LegendGrid"]
+layout_mode = 2
+text = " Goal"
+
+[node name="HazardColor" type="ColorRect" parent="UI/HelpPanel/VBox/LegendGrid"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+color = Color(0.9, 0.2, 0.2, 1)
+
+[node name="HazardLabel" type="Label" parent="UI/HelpPanel/VBox/LegendGrid"]
+layout_mode = 2
+text = " Hazard"
+
+[node name="WallColor" type="ColorRect" parent="UI/HelpPanel/VBox/LegendGrid"]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+color = Color(0.3, 0.3, 0.35, 1)
+
+[node name="WallLabel" type="Label" parent="UI/HelpPanel/VBox/LegendGrid"]
+layout_mode = 2
+text = " Wall"
